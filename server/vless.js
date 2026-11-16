@@ -404,6 +404,29 @@ function parseAmneziaWgConf(text) {
     if (value) patch[dst] = value;
   }
 
+  const textMappings = [
+    ['HeaderProtectionKey', 'header_protection_key'],
+    ['ContentPaddingAddition', 'content_padding_addition'],
+    ['RekeyAfterTime', 'rekey_after_time'],
+    ['RekeyTimeout', 'rekey_timeout'],
+    ['RejectAfterTime', 'reject_after_time'],
+    ['KeepaliveTimeout', 'keepalive_timeout'],
+    ['MaxHandshakeAttempts', 'max_handshake_attempts'],
+  ];
+  for (const [src, dst] of textMappings) {
+    const value = String(iface[src] || '').trim();
+    if (value) patch[dst] = value;
+  }
+
+  const flagMappings = [
+    ['RandomTrailers', 'random_trailers'],
+    ['DisableCookies', 'disable_cookies'],
+  ];
+  for (const [src, dst] of flagMappings) {
+    const value = String(iface[src] || '').trim().toLowerCase();
+    if (['on', 'true', 'yes', '1'].includes(value)) patch[dst] = true;
+  }
+
   if (errors.length) fail('Invalid AmneziaWG config', errors);
 
   return patch;
