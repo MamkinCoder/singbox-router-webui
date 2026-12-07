@@ -324,6 +324,14 @@
         "geo.spotify.com",
         "redirector.spotify.com"
       ]
+    },
+    {
+      "id": "group-1796660593739",
+      "name": "Cloudflare",
+      "enabled": true,
+      "domains": [
+        "cftunnel.com"
+      ]
     }
   ]
 }
