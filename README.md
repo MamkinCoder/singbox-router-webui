@@ -7,6 +7,7 @@ Thin Node/React control panel for the Raspberry Pi transparent VPN gateway descr
 - **Backend**: `server.js` just boots `server/app.js` so systemd can continue pointing at the single entry point, but all routes, helpers, and `parseVlessLink` now live under `server/`. The API writes configs under `/etc/sing-box` and restarts `sing-box` safely.
 - **Frontend**: React + Vite inside `web/`. The app uses shared `web/src/api.js` for strong JSON/text error handling, and the UI is split into focused components (`Tabs`, `Status`, `VpnCradles`, one component per tab).
 - **Systemd**: `sb-webui.service` runs Node; `sb-webui-build.service` is a oneshot that builds `web/dist`. The backend does **not** rebuild the frontend on every restart—make sure `web/dist` exists before starting the service.
+- **VPN recovery**: `sing-box-recovery.timer` checks every two minutes for repeated `unsupported operation` handshake errors from the current sing-box process. It restarts sing-box after at least three such errors in 90 seconds; other failures are not covered by this check.
 
 ## Development
 

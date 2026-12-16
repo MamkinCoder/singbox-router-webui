@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for recoverable sing-box VPN failures
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+AccuracySec=10s
+Unit=sing-box-recovery.service
+
+[Install]
+WantedBy=timers.target

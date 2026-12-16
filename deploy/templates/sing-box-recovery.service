@@ -1,0 +1,6 @@
+[Unit]
+Description=Recover sing-box after repeated VPN socket failures
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sing-box-recovery

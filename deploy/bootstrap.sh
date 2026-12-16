@@ -213,8 +213,12 @@ deploy_repo_files() {
 
   install -m 0644 "$ROOT_DIR/singbox-router-webui.service" /etc/systemd/system/sb-webui.service
   install -m 0644 "$DEPLOY_DIR/templates/sb-dhcp-names.service" /etc/systemd/system/sb-dhcp-names.service
+  install -m 0755 "$DEPLOY_DIR/sing-box-recovery.sh" /usr/local/sbin/sing-box-recovery
+  install -m 0644 "$DEPLOY_DIR/templates/sing-box-recovery.service" /etc/systemd/system/sing-box-recovery.service
+  install -m 0644 "$DEPLOY_DIR/templates/sing-box-recovery.timer" /etc/systemd/system/sing-box-recovery.timer
   systemctl daemon-reload
   systemctl enable sb-dhcp-names
+  systemctl enable --now sing-box-recovery.timer
 }
 
 install_webui_sudoers() {
